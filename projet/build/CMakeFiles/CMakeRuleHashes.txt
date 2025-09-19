@@ -1,0 +1,4 @@
+# Hashes of file build rules.
+f6b7b742b88472e1fcd8993cd284bf19 automate.txt
+b9a91cad1dac3037bc1568502b4efb8f parser.cpp
+6887236bb288a20be6e2ecee373bbf38 scanner.cpp

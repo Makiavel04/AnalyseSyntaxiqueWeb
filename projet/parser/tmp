@@ -1,0 +1,21 @@
+%type <ChainePtr> chaine_
+
+chaine_ :
+    TEXTE chaine_ {
+        $$ = $2;
+        $$->ajoutTexte(std::make_shared<TexteStr>($1));
+
+    }
+    | IDENT chaine_{
+        $$ = $2;
+        $$->ajoutTexte(std::make_shared<Variable>($1));
+    }
+    | TEXTE{
+        $$ = std::make_shared<Chaine>();
+        $$->ajoutTexte(std::make_shared<TexteStr>($1));
+    }
+    | IDENT{
+        $$ = std::make_shared<Chaine>();
+        $$->ajoutTexte(std::make_shared<Variable>($1)); 
+    }
+
